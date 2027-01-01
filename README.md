@@ -11,8 +11,8 @@ Paste text, pick an action, get a clean result.
 - Your API key stays in your browser (localStorage)
 
 ## Live demo
-(coming soon)
-
+## Live demo
+[Open TextKit AI](https://devany254.github.io/textkit-ai/)
 ## Run locally
 1. Download or clone this repo
 2. Open `index.html` in your browser
