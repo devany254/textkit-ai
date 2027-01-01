@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextKit AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>TextKit AI</h1>
+    <p class="subtitle">Summarize, rewrite, extract action items, change tone — your key stays in your browser.</p>
+
+    <label for="apiKey">Your DeepSeek API key</label>
+    <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+
+    <label for="inputText">Your text</label>
+    <textarea id="inputText" rows="7" placeholder="Paste your text here..."></textarea>
+
+    <label for="action">Action</label>
+    <select id="action">
+      <option value="summarize">Summarize</option>
+      <option value="rewrite">Rewrite clearly</option>
+      <option value="actions">Extract action items</option>
+      <option value="tone">Change tone (professional)</option>
+    </select>
+
+    <button id="runBtn">Run</button>
+
+    <label for="output">Result</label>
+    <textarea id="output" rows="7" readonly></textarea>
+
+    <button id="copyBtn">Copy result</button>
+    <p id="status" class="status"></p>
+
+    <p class="privacy">Privacy: your key is stored only in this browser. Nothing is sent anywhere except the AI provider.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
