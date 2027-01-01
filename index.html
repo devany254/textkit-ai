@@ -3,39 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TextKit AI</title>
+  <title>TextKit AI — BYOK Text Toolkit</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="app">
-    <h1>TextKit AI</h1>
-    <p class="subtitle">Summarize, rewrite, extract action items, change tone — your key stays in your browser.</p>
+    <header class="header">
+      <div>
+        <h1>TextKit AI</h1>
+        <p class="subtitle">Summarize, rewrite, extract action items, and adjust tone. Your API key stays in your browser.</p>
+      </div>
+      <span class="badge">BYOK · Client-Side Only</span>
+    </header>
 
-    <label for="apiKey">Your DeepSeek API key</label>
-    <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+    <!-- API Configuration -->
+    <section class="card config-card">
+      <div class="section-head">
+        <h2>1. API Configuration</h2>
+        <button id="forgetKeyBtn" class="btn-link" type="button">Forget key</button>
+      </div>
 
-    <label for="inputText">Your text</label>
-    <textarea id="inputText" rows="7" placeholder="Paste your text here..."></textarea>
+      <div class="row">
+        <div class="field grow">
+          <label for="apiKey">DeepSeek API Key</label>
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+        </div>
+        <div class="field checkbox-field">
+          <label class="checkbox-label">
+            <input id="rememberKey" type="checkbox" />
+            <span>Remember for this browser session (sessionStorage)</span>
+          </label>
+        </div>
+      </div>
 
-    <label for="action">Action</label>
-    <select id="action">
-      <option value="summarize">Summarize</option>
-      <option value="rewrite">Rewrite clearly</option>
-      <option value="actions">Extract action items</option>
-      <option value="tone">Change tone (professional)</option>
-    </select>
+      <p class="security-note">
+        <strong>Security note:</strong> By default, your key is kept only in memory and disappears when you close/reload this page.
+        If you enable session storage, it is saved in this tab's <code>sessionStorage</code> until the tab closes.
+        Never use shared/public computers. Because this is a client-side app, your key is sent directly from your browser to DeepSeek.
+      </p>
+    </section>
 
-    <button id="runBtn">Run</button>
+    <!-- Workspace -->
+    <section class="workspace">
+      <!-- Input Column -->
+      <div class="card">
+        <div class="section-head">
+          <h2>2. Input Text</h2>
+          <button id="clearInputBtn" class="btn-secondary" type="button">Clear</button>
+        </div>
 
-    <label for="output">Result</label>
-    <textarea id="output" rows="7" readonly></textarea>
+        <textarea id="inputText" rows="9" placeholder="Paste the text you want to process..."></textarea>
+        <div class="meta-row">
+          <span id="inputStats" class="meta">0 words · 0 chars</span>
+          <span id="maxHint" class="meta">Tip: keep under ~6,000 words for best results</span>
+        </div>
 
-    <button id="copyBtn">Copy result</button>
-    <p id="status" class="status"></p>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="action">Action</label>
+            <select id="action">
+              <option value="summarize">Summarize</option>
+              <option value="rewrite">Rewrite clearly</option>
+              <option value="actions">Extract action items</option>
+              <option value="tone">Change tone</option>
+              <option value="bullets">Convert to key bullet points</option>
+              <option value="questions">Generate clarifying questions</option>
+            </select>
+          </div>
 
-    <p class="privacy">Privacy: your key is stored only in this browser. Nothing is sent anywhere except the AI provider.</p>
+          <div class="field" id="toneField">
+            <label for="tone">Target Tone</label>
+            <select id="tone">
+              <option value="professional">Professional</option>
+              <option value="friendly">Friendly & Approachable</option>
+              <option value="concise">Concise & Direct</option>
+              <option value="persuasive">Persuasive</option>
+              <option value="academic">Academic</option>
+              <option value="executive">Executive Summary Style</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="customInstruction">Optional Custom Instruction</label>
+            <input id="customInstruction" type="text" placeholder="e.g., Keep numbers exact and focus on deadlines" />
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="runBtn" class="btn-primary" type="button">Run AI</button>
+          <button id="cancelBtn" class="btn-danger hidden" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Output Column -->
+      <div class="card">
+        <div class="section-head">
+          <h2>3. Result</h2>
+          <div class="btn-group">
+            <button id="copyBtn" class="btn-secondary" type="button">Copy</button>
+            <button id="clearOutputBtn" class="btn-secondary" type="button">Clear</button>
+          </div>
+        </div>
+
+        <textarea id="output" rows="9" readonly placeholder="Your AI result will appear here..."></textarea>
+        <div class="meta-row">
+          <span id="outputStats" class="meta">0 words · 0 chars</span>
+          <span id="lastActionMeta" class="meta"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Banner -->
+    <div id="statusBox" class="status-box hidden" role="status" aria-live="polite"></div>
+
+    <!-- History -->
+    <section class="card history-card">
+      <div class="section-head">
+        <h2>Session History</h2>
+        <button id="clearHistoryBtn" class="btn-secondary" type="button">Clear History</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty-history">No runs yet. Results will appear here during this session.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>TextKit AI v0.2 — Client-side BYOK tool. No backend stores your text or API key.</p>
+    </footer>
   </main>
 
+  <script src="prompts.js"></script>
+  <script src="api.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
