@@ -22,10 +22,10 @@ Paste text, choose an action, and get a clean result in your browser.
 - Memory-only key by default; optional `sessionStorage` for current tab only
 
 ## Architecture
-- `prompts.js` — prompt construction and tone definitions
-- `api.js` — DeepSeek API communication and error mapping
-- `app.js` — UI state, interactions, history, clipboard
-- `index.html` + `style.css` — responsive interface
+-`prompts.js`-prompt construction and tone definitions
+-`api.js`- DeepSeek API communication and error mapping
+-`app.js`- UI state, interactions, history, clipboard
+-`index.html` + `style.css`-responsive interface
 
 ## Security
 By default, your API key is kept only in memory and disappears when you close/reload the page.
